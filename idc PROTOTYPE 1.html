@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Emission Tracker</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    body { margin: 0; background: #eef2f7; }
+
+    header {
+      background: #0b4da2;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 { font-size: 18px; margin: 0; }
+
+    .container { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 260px;
+      background: #f3f3f3;
+      border-right: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    .sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .sidebar li {
+      padding: 8px 10px;
+      border-bottom: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    .content {
+      flex: 1;
+      padding: 20px;
+      background: white;
+      overflow-x: auto;
+    }
+
+    .content h2 {
+      margin-top: 0;
+      background: #1f6fd6;
+      color: white;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid #bbb;
+      padding: 6px;
+      text-align: center;
+    }
+
+    th { background: #dbe7f6; }
+
+    input {
+      width: 100%;
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Energy Emission Tracker<br><small>Residential Power & Emission Monitoring Tool</small></h1>
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <ul>
+      <li>About Us</li>
+      <li>Energy Conservation</li>
+      <li>New Connection</li>
+      <li><strong>Energy Emission Tracker</strong></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h2>Energy Emission & Load Calculator</h2>
+
+    <table>
+      <tr>
+        <th>Appliance</th>
+        <th>Power (W)</th>
+        <th>×</th>
+        <th>Quantity</th>
+        <th>Usage (hrs/day)</th>
+        <th>=</th>
+        <th>Load (Wh/day)</th>
+      </tr>
+
+      <tr>
+        <td>Lamp</td>
+        <td><input type="number" class="power" oninput="calculateLoad()"></td>
+        <td>X</td>
+        <td><input type="number" class="quantity" oninput="calculateLoad()"></td>
+        <td><input type="number" class="usage" oninput="calculateLoad()"></td>
+        <td>=</td>
+        <td><input type="number" class="load" readonly></td>
+      </tr>
+
+      <tr><td>Ceiling Fan</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>TV</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Refrigerator</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Washing Machine</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Water Pump</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Air Conditioner</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Laptop</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>PC</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Hair Dryer</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Oven</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Tube Light</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Heater</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+      <tr><td>Geyser</td><td><input class="power" oninput="calculateLoad()"></td><td>X</td><td><input class="quantity" oninput="calculateLoad()"></td><td><input class="usage" oninput="calculateLoad()"></td><td>=</td><td><input class="load" readonly></td></tr>
+    </table>
+
+<h3>Daily Total Energy Consumption</h3>
+<table>
+  <tr><th>Total Load (Wh/day)</th><th>Total Load (kWh/day)</th></tr>
+  <tr>
+    <td id="dailyWh">0</td>
+    <td id="dailyKwh">0</td>
+  </tr>
+</table>
+
+<h3 style="margin-top:20px;">Energy Consumption Summary</h3>
+<table>
+  <tr>
+    <th>Period</th>
+    <th>Energy (Wh)</th>
+    <th>Energy (kWh)</th>
+  </tr>
+  <tr>
+    <td>Weekly</td>
+    <td id="weeklyWh">0</td>
+    <td id="weeklyKwh">0</td>
+  </tr>
+  <tr>
+    <td>Monthly</td>
+    <td id="monthlyWh">0</td>
+    <td id="monthlyKwh">0</td>
+  </tr>
+  <tr>
+    <td>Yearly</td>
+    <td id="yearlyWh">0</td>
+    <td id="yearlyKwh">0</td>
+  </tr>
+</table>
+
+</div>
+</div>
+<script>
+function calculateLoad() {
+  let totalWh = 0;
+
+  /* Select ONLY the appliance table (first table inside .content) */
+  const applianceTable = document.querySelector(".content table");
+  const rows = applianceTable.querySelectorAll("tr");
+
+  rows.forEach((row, index) => {
+    if (index === 0) return; // skip header row
+
+    const power = row.querySelector(".power");
+    const quantity = row.querySelector(".quantity");
+    const usage = row.querySelector(".usage");
+    const load = row.querySelector(".load");
+
+    if (power && quantity && usage && load) {
+      const p = parseFloat(power.value) || 0;
+      const q = parseFloat(quantity.value) || 0;
+      const u = parseFloat(usage.value) || 0;
+
+      const energy = p * q * u; // Wh/day
+      load.value = energy.toFixed(2);
+
+      totalWh += energy;
+    }
+  });
+
+  /* DAILY */
+  document.getElementById("dailyWh").innerText = totalWh.toFixed(2);
+  document.getElementById("dailyKwh").innerText = (totalWh / 1000).toFixed(3);
+
+  /* WEEKLY */
+  document.getElementById("weeklyWh").innerText = (totalWh * 7).toFixed(2);
+  document.getElementById("weeklyKwh").innerText = ((totalWh * 7) / 1000).toFixed(3);
+
+  /* MONTHLY */
+  document.getElementById("monthlyWh").innerText = (totalWh * 30).toFixed(2);
+  document.getElementById("monthlyKwh").innerText = ((totalWh * 30) / 1000).toFixed(3);
+
+  /* YEARLY */
+  document.getElementById("yearlyWh").innerText = (totalWh * 365).toFixed(2);
+  document.getElementById("yearlyKwh").innerText = ((totalWh * 365) / 1000).toFixed(3);
+}
+</script>
+
+</body>
+</html>

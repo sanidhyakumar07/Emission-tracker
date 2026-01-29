@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Energy Emission & Load Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; max-width: 960px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #f0f0f0; }
+    input[type="number"] { width: 90px; }
+    .total { margin-top: 15px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h2>Energy Emission & Load Calculator</h2>
+
+<table id="loadTable">
+  <tr>
+    <th>Appliance</th>
+    <th>Power (W)</th>
+    <th>Quantity</th>
+    <th>Usage (hrs/day)</th>
+    <th>Load (Wh/day)</th>
+  </tr>
+
+  <!-- Appliance rows -->
+  <tr><td>Lamp</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Ceiling Fan</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>TV</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Refrigerator</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Washing Machine</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Water Pump</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Air Conditioner</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Laptop</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>PC</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Hair Dryer</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Oven</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Tube Light</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Heater</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+  <tr><td>Geyser</td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" oninput="calc()" /></td><td><input type="number" min="0" step="0.5" oninput="calc()" /></td><td><input type="text" readonly /></td></tr>
+</table>
+
+<div class="total">
+  Total Load: <span id="total">0</span> Wh/day |
+  <span id="kw">0</span> kWh/day |
+  Estimated CO₂: <span id="co2">0</span> kg/day
+</div>
+
+<script>
+  function calc() {
+    let total = 0;
+    const emissionFactor = 0.82; // kg CO₂ per kWh
+
+    document.querySelectorAll('#loadTable tr').forEach((row, i) => {
+      if (i === 0) return; // skip header
+
+      const power = parseFloat(row.cells[1].children[0].value) || 0;
+      const qty = parseFloat(row.cells[2].children[0].value) || 0;
+      const hrs = parseFloat(row.cells[3].children[0].value) || 0;
+      const loadCell = row.cells[4].children[0];
+
+      const load = power * qty * hrs;
+      loadCell.value = load ? load.toFixed(0) : '';
+      total += load;
+    });
+
+    document.getElementById('total').innerText = total.toFixed(0);
+    document.getElementById('kw').innerText = (total / 1000).toFixed(2);
+    document.getElementById('co2').innerText = ((total / 1000) * emissionFactor).toFixed(2);
+  }
+</script>
+
+</body>
+</html>
